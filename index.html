@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wasam — video editor for gaming and IRL creators</title>
+  <meta name="description" content="Wasam edits gaming and IRL videos for YouTubers like Layla Roblox, LanasLife, PMdamiann and Vermax. DMs are open on X at @vfxwasam.">
+  <meta property="og:title" content="Wasam — video editor for gaming and IRL creators">
+  <meta property="og:description" content="An editor you won't have to babysit.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#17113b">
+  <script>document.documentElement.className = 'js';</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- shapes used by the floating hero decorations -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="s-key" viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" rx="4" transform="rotate(45 20 20)"/></symbol>
+      <symbol id="s-play" viewBox="0 0 40 40"><path d="M11 7 L33 20 L11 33 Z" stroke-linejoin="round"/></symbol>
+      <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 4 C22 14 26 18 36 20 C26 22 22 26 20 36 C18 26 14 22 4 20 C14 18 18 14 20 4 Z" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ TOP: VFX background + pitch ============ -->
+  <section class="top" id="top" data-clip>
+    <!-- Background layer: your VFX reel, dimmed and out of focus so the headline stays the subject -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-media">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/vfx-poster.jpg">
+          <source src="assets/video/vfx-loop.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-tint"></div>
+      <div class="hero-dots"></div>
+    </div>
+
+    <!-- Foreground layer: floating shapes, nearer ones bigger and blurrier -->
+    <div class="floaters" aria-hidden="true">
+      <span class="fl" style="--x:6%;  --y:30%; --s:50px;  --d:1.2; --c:var(--yellow); --t:7s;  --o:0s"><svg><use href="#s-key"/></svg></span>
+      <span class="fl" style="--x:13%; --y:70%; --s:34px;  --d:0.7; --c:var(--pink);   --t:9s;  --o:-3s"><svg><use href="#s-star"/></svg></span>
+      <span class="fl fl-near" style="--x:-3%; --y:52%; --s:120px; --d:2.4; --c:var(--violet); --t:11s; --o:-5s"><svg><use href="#s-play"/></svg></span>
+      <span class="fl" style="--x:86%; --y:24%; --s:56px;  --d:1.5; --c:var(--violet); --t:8s;  --o:-2s"><svg><use href="#s-play"/></svg></span>
+      <span class="fl" style="--x:92%; --y:62%; --s:30px;  --d:0.6; --c:var(--yellow); --t:10s; --o:-6s"><svg><use href="#s-star"/></svg></span>
+      <span class="fl" style="--x:79%; --y:80%; --s:38px;  --d:1.0; --c:var(--pink);   --t:7.5s; --o:-1s"><svg><use href="#s-key"/></svg></span>
+    </div>
+
+    <header class="topbar wrap">
+      <a class="wordmark slam" href="#top">wasam</a>
+      <a class="handle" href="https://x.com/vfxwasam" target="_blank" rel="noopener">@vfxwasam</a>
+    </header>
+
+    <div class="hero wrap">
+      <h1 class="slam">
+        <span class="line">An editor you won't</span>
+        <span class="line line-yellow">have to babysit.</span>
+      </h1>
+      <p class="lead">Send the footage. Get back a finished video.</p>
+
+      <a class="btn" href="https://x.com/vfxwasam" target="_blank" rel="noopener">Message me on X</a>
+
+      <p class="proof">
+        <span class="stack" aria-hidden="true">
+          <img src="assets/creators/laylaroblox.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/lanaslife.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/pmdamiann.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/itsjustnicholas.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/vermax.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/humbled.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/woozer.jpg" alt="" width="44" height="44">
+          <img src="assets/creators/abulahya.jpg" alt="" width="44" height="44">
+        </span>
+        <span>Edited for creators with <strong>34M+ subscribers</strong></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ VIDEOS ============
+       Each card: thumbnail (opens the player), view count, title,
+       then the creator's photo with what they said about the video.
+
+       QUOTES: <p class="quote"> holds the creator's own words.
+       Leave it empty and the bubble hides (photo and name stay). -->
+  <section class="videos" id="videos" data-clip>
+    <div class="wrap">
+      <div class="ask"><h2 class="bubble">What have you edited?</h2></div>
+
+      <div class="wall">
+
+        <article class="vid vid-big reveal" style="--i:0">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=cU9fvv5XcFU"
+               data-yt="cU9fvv5XcFU" data-title="Every Deleted Scene From SpongeBob"
+               data-views="1.9M" data-channel="Scribbl" data-subs="220K+ subscribers" data-avatar="assets/creators/scribbl.jpg"
+               aria-label="Play video: Every Deleted Scene From SpongeBob">
+              <img src="https://i.ytimg.com/vi/cU9fvv5XcFU/maxresdefault.jpg" alt="" width="1280" height="720">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="sticker">Scribbl's most popular video</span>
+            <span class="views-tag"><b>1.9M</b> views</span>
+          </div>
+          <h3>Every Deleted Scene From SpongeBob</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/scribbl.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">I can tell you really worked hard on this one</p>
+              <p class="say-name">Scribbl <span>220K+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid vid-big reveal" style="--i:1">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=hBb4WxGzGd4"
+               data-yt="hBb4WxGzGd4" data-title="99 Nights in the Forest owner trolls me with admin abuse"
+               data-views="1.2M" data-channel="Lana's Life" data-subs="10M+ subscribers" data-avatar="assets/creators/lanaslife.jpg"
+               aria-label="Play video: 99 Nights in the Forest owner trolls me with admin abuse">
+              <img src="https://i.ytimg.com/vi/hBb4WxGzGd4/maxresdefault.jpg" alt="" width="1280" height="720">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="views-tag"><b>1.2M</b> views</span>
+          </div>
+          <h3>99 Nights in the Forest owner trolls me with admin abuse</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/lanaslife.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">Video was great thanks!</p>
+              <p class="say-name">Lana's Life <span>10M+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:0">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=IJt3qdKKffM"
+               data-yt="IJt3qdKKffM" data-title="My Brother TURNED TINY in Brookhaven.."
+               data-views="105K" data-channel="Layla Roblox" data-subs="15M+ subscribers" data-avatar="assets/creators/laylaroblox.jpg"
+               aria-label="Play video: My Brother TURNED TINY in Brookhaven">
+              <img src="https://i.ytimg.com/vi/IJt3qdKKffM/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="views-tag"><b>105K</b> views</span>
+          </div>
+          <h3>My Brother TURNED TINY in Brookhaven..</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/laylaroblox.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">this turned out to be amazing!</p>
+              <p class="say-name">Layla Roblox <span>15M+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:1">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=gfF4EuI-EMg"
+               data-yt="gfF4EuI-EMg" data-title="Testing &quot;Trillion Money&quot; Myths In Grow a Garden!"
+               data-views="519K" data-channel="Woozer" data-subs="900K+ subscribers" data-avatar="assets/creators/woozer.jpg"
+               aria-label="Play video: Testing Trillion Money Myths In Grow a Garden">
+              <img src="https://i.ytimg.com/vi/gfF4EuI-EMg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="views-tag"><b>519K</b> views</span>
+          </div>
+          <h3>Testing "Trillion Money" Myths In Grow a Garden!</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/woozer.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">you cooked harrd broski</p>
+              <p class="say-name">Woozer <span>900K+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:2">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=G6HkFo7ukNE"
+               data-yt="G6HkFo7ukNE" data-title="My Viewers Gaming Setups are INSANE…"
+               data-views="506K" data-channel="Vermax" data-subs="1M+ subscribers" data-avatar="assets/creators/vermax.jpg"
+               aria-label="Play video: My Viewers Gaming Setups are INSANE">
+              <img src="https://i.ytimg.com/vi/G6HkFo7ukNE/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="views-tag"><b>506K</b> views</span>
+          </div>
+          <h3>My Viewers Gaming Setups are INSANE…</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/vermax.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">The video was fire bro</p>
+              <p class="say-name">Vermax <span>1M+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:0">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=M_RrhT7PsA0"
+               data-yt="M_RrhT7PsA0" data-title="Stealing Youtuber Fruits in Grow A Garden"
+               data-views="168K" data-channel="Woozer" data-subs="900K+ subscribers" data-avatar="assets/creators/woozer.jpg"
+               aria-label="Play video: Stealing Youtuber Fruits in Grow A Garden">
+              <img src="https://i.ytimg.com/vi/M_RrhT7PsA0/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <span class="views-tag"><b>168K</b> views</span>
+          </div>
+          <h3>Stealing Youtuber Fruits in Grow A Garden</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/woozer.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote"></p>
+              <p class="say-name">Woozer <span>900K+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:1">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=5Xp840o_vDw"
+               data-yt="5Xp840o_vDw" data-title="I Tried Selling a Gaming PC for $0"
+               data-views="" data-channel="Vermax" data-subs="1M+ subscribers" data-avatar="assets/creators/vermax.jpg"
+               aria-label="Play video: I Tried Selling a Gaming PC for $0">
+              <img src="https://i.ytimg.com/vi/5Xp840o_vDw/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <h3>I Tried Selling a Gaming PC for $0</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/vermax.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote"></p>
+              <p class="say-name">Vermax <span>1M+ subscribers</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vid reveal" style="--i:2">
+          <div class="frame">
+            <a class="yt" href="https://www.youtube.com/watch?v=UW7mxyl3tHs"
+               data-yt="UW7mxyl3tHs" data-title="Minecraft One Block, But Every Drop Is Random"
+               data-views="" data-channel="CCross" data-subs="" data-avatar="assets/creators/ccross.jpg"
+               aria-label="Play video: Minecraft One Block, But Every Drop Is Random">
+              <img src="https://i.ytimg.com/vi/UW7mxyl3tHs/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <h3>Minecraft One Block, But Every Drop Is Random</h3>
+          <div class="say">
+            <img class="say-avatar" src="assets/creators/ccross.jpg" alt="" width="52" height="52" loading="lazy">
+            <div class="say-body">
+              <p class="quote">You're insane bro</p>
+              <p class="say-name">CCross</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="after-wall">
+        <a class="btn" href="https://x.com/vfxwasam" target="_blank" rel="noopener">Message me on X</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREATORS ============ -->
+  <section class="creators" id="creators" data-clip>
+    <div class="wrap">
+      <div class="ask"><h2 class="bubble">Who else have you edited for?</h2></div>
+      <p class="answer slam">8 creators. 34 million subscribers.</p>
+
+      <!-- Scoreboard, biggest channel first. Reads down the left column, then the right. -->
+      <ol class="board">
+        <li class="row reveal" style="--i:0">
+          <img class="avatar" src="assets/creators/laylaroblox.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">Layla Roblox</span>
+          <span class="row-subs"><span class="row-num slam">15M+</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:1">
+          <img class="avatar" src="assets/creators/lanaslife.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">LanasLife</span>
+          <span class="row-subs"><span class="row-num slam">10M+</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:2">
+          <img class="avatar" src="assets/creators/pmdamiann.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">PMdamiann</span>
+          <span class="row-subs"><span class="row-num slam">4M</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:3">
+          <img class="avatar" src="assets/creators/itsjustnicholas.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">ItsJustNicholas</span>
+          <span class="row-subs"><span class="row-num slam">1.5M</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:1">
+          <img class="avatar" src="assets/creators/vermax.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">Vermax</span>
+          <span class="row-subs"><span class="row-num slam">1M+</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:2">
+          <img class="avatar" src="assets/creators/humbled.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">Humbled</span>
+          <span class="row-subs"><span class="row-num slam">1M+</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:3">
+          <img class="avatar" src="assets/creators/woozer.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">Woozer</span>
+          <span class="row-subs"><span class="row-num slam">900K+</span> subscribers</span>
+        </li>
+        <li class="row reveal" style="--i:4">
+          <img class="avatar" src="assets/creators/abulahya.jpg" alt="" width="64" height="64" loading="lazy">
+          <span class="row-name">Abu Lahya</span>
+          <span class="row-subs"><span class="row-num slam">150K+</span> subscribers</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ HIRE ============ -->
+  <section class="hire" id="hire" data-clip>
+    <div class="burst" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="ask"><h2 class="bubble">OK, how do I start?</h2></div>
+      <p class="answer slam">Send me your channel.</p>
+      <p class="lead">Add an example of what you want and we start.</p>
+      <a class="btn btn-dark" href="https://x.com/vfxwasam" target="_blank" rel="noopener">Message @vfxwasam on X</a>
+    </div>
+    <footer class="footer wrap">
+      <span>© 2026 Wasam</span>
+      <a href="https://x.com/vfxwasam" target="_blank" rel="noopener">@vfxwasam</a>
+    </footer>
+  </section>
+
+  <!-- ============ VIDEO PLAYER (opens over the page) ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Video player">
+    <form method="dialog"><button class="lb-close" aria-label="Close video">&#x2715;</button></form>
+    <div class="frame"><div class="yt" id="lb-player"></div></div>
+    <div class="lb-meta">
+      <p class="views slam" id="lb-views"><span class="views-num"></span> views</p>
+      <div class="lb-text">
+        <h3 id="lb-title"></h3>
+        <p class="channel" id="lb-channel"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ TIMELINE DOCK ============ -->
+  <nav class="dock" aria-label="Page sections">
+    <div class="dock-info" aria-hidden="true">
+      <span class="timecode">00:00:00:00</span>
+      <span class="now">Intro</span>
+    </div>
+    <div class="track">
+      <div class="ruler" aria-hidden="true"></div>
+      <div class="clips">
+        <a class="clip" style="--c:var(--violet)" href="#top">Intro</a>
+        <a class="clip" style="--c:var(--pink)" href="#videos">Videos</a>
+        <a class="clip" style="--c:#6f82ff" href="#creators">Creators</a>
+        <a class="clip" style="--c:var(--yellow)" href="#hire">Hire me</a>
+      </div>
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <div class="playhead" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <script src="main.js"></script>
+</body>
+</html>
