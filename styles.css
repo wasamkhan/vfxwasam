@@ -576,6 +576,16 @@ a.yt::after {
   background: var(--panel);
   box-shadow: 0 0 0 3px rgba(255, 249, 236, 0.14);
 }
+/* the "+" badge on the "And even more" row */
+.avatar-more {
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--deep);
+  background: linear-gradient(#ffe866, var(--yellow) 60%);
+}
 .row-name {
   flex: 1;
   min-width: 0;
