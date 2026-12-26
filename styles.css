@@ -300,10 +300,10 @@ a { color: inherit; }
   padding-block: clamp(20px, 3vw, 40px) clamp(84px, 11vw, 130px);
 }
 h1.slam {
-  font-size: clamp(2rem, 8.2vw, 5.75rem);
+  font-size: clamp(3rem, 14.5vw, 9.5rem);
   line-height: 0.98;
 }
-h1 .line { display: block; }
+h1 .line { display: inline-block; }
 h1 .line-yellow { color: var(--yellow); }
 
 .lead {
