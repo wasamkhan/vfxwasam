@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://i.ytimg.com">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -60,13 +60,11 @@
       <div class="hero-dots"></div>
     </div>
 
-    <!-- Foreground layer: floating shapes, nearer ones bigger and blurrier -->
+    <!-- Foreground layer: a few floating shapes -->
     <div class="floaters" aria-hidden="true">
       <span class="fl" style="--x:6%;  --y:30%; --s:50px;  --d:1.2; --c:var(--yellow); --t:7s;  --o:0s"><svg><use href="#s-key"/></svg></span>
       <span class="fl" style="--x:13%; --y:70%; --s:34px;  --d:0.7; --c:var(--pink);   --t:9s;  --o:-3s"><svg><use href="#s-star"/></svg></span>
-      <span class="fl fl-near" style="--x:-3%; --y:52%; --s:120px; --d:2.4; --c:var(--violet); --t:11s; --o:-5s"><svg><use href="#s-play"/></svg></span>
       <span class="fl" style="--x:86%; --y:24%; --s:56px;  --d:1.5; --c:var(--violet); --t:8s;  --o:-2s"><svg><use href="#s-play"/></svg></span>
-      <span class="fl" style="--x:92%; --y:62%; --s:30px;  --d:0.6; --c:var(--yellow); --t:10s; --o:-6s"><svg><use href="#s-star"/></svg></span>
       <span class="fl" style="--x:79%; --y:80%; --s:38px;  --d:1.0; --c:var(--pink);   --t:7.5s; --o:-1s"><svg><use href="#s-key"/></svg></span>
     </div>
 
@@ -93,8 +91,9 @@
           <img src="assets/creators/vermax.jpg" alt="" width="44" height="44">
           <img src="assets/creators/humbled.jpg" alt="" width="44" height="44">
           <img src="assets/creators/woozer.jpg" alt="" width="44" height="44">
+          <span class="stack-more">+</span>
         </span>
-        <span>Edited for creators with <strong>34M+ subscribers</strong></span>
+        <span class="proof-text">Edited for creators with <strong>34M+ subscribers</strong> <span class="proof-more">and even more</span></span>
       </p>
     </div>
   </section>
@@ -333,6 +332,7 @@
         <li class="row row-more reveal" style="--i:4">
           <span class="avatar avatar-more" aria-hidden="true">+</span>
           <span class="row-name">And even more</span>
+          <a class="row-subs row-next" href="https://x.com/vfxwasam" target="_blank" rel="noopener"><span class="row-num slam">You're next</span> message me on X</a>
         </li>
       </ol>
     </div>
@@ -385,6 +385,6 @@
     </div>
   </nav>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
